@@ -1,0 +1,17 @@
+CREATE TABLE CUSTOMERS (
+    CustomerID INT PRIMARY KEY,
+    FullName NVARCHAR(100) NOT NULL,
+    Email VARCHAR(100) UNIQUE NOT NULL
+);
+
+
+CREATE TABLE ORDERS (
+    OrderID INT PRIMARY KEY,
+    CustomerID INT NOT NULL,
+    OrderDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+    TotalAmount DECIMAL(18, 2) CHECK (TotalAmount >= 0),
+    
+    
+    CONSTRAINT FK_Orders_Customers FOREIGN KEY (CustomerID) 
+    REFERENCES CUSTOMERS(CustomerID)
+);
